@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS base
+FROM hsldevcom/infodevops-docker-base-images:1-24-node AS base
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -45,7 +45,7 @@ RUN npm run build
 
 # The base image should be the same as the base image of base. Yet using ARG for
 # the base image irritates hadolint and might break Dependabot.
-FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS production
+FROM hsldevcom/infodevops-docker-base-images:1-24-node AS production
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV NODE_ENV=production
